@@ -17,6 +17,16 @@ export default function MergeOrders() {
         <p className="mt-2">Η επιλογή εμφανίζεται στο μενού μόνο όταν υπάρχουν <strong>τουλάχιστον δύο ανοιχτές παραγγελίες</strong>.</p>
       </InfoBox>
 
+      <InfoBox icon="ℹ️" title="Παράδειγμα: δύο παρέες ενώνονται" variant="purple">
+        <p>Μια παρέα κάθεται στο <strong>A2</strong> και μια άλλη στο <strong>A5</strong>. Έχουν ήδη παραγγείλει και οι δύο. Κάποια στιγμή αποφασίζουν να καθίσουν μαζί στο A2 και να πληρώσουν έναν λογαριασμό.</p>
+        <ol className="list-decimal pl-5 mt-2 space-y-1">
+          <li>Ανοίγεις τη Συγχώνευση και πατάς την παραγγελία του <strong>A2</strong>, γιατί εκεί θα καθίσει η μεγάλη παρέα.</li>
+          <li>Επιλέγεις την παραγγελία του <strong>A5</strong>.</li>
+          <li>Επιβεβαιώνεις στο «1 παραγγελία θα συγχωνευτεί με την παραγγελία του τραπεζιού: A2».</li>
+        </ol>
+        <p className="mt-2">Μένει μία παραγγελία στο A2 με όλα τα προϊόντα και των δύο παρέων, και συνεχίζεις εκεί τις νέες παραγγελίες και την πληρωμή. Αν τα δύο τραπέζια τα έχουν διαφορετικοί σερβιτόροι, κάνε πρώτα <Link to="/tutorial/transfer-order" className="underline font-semibold">Μεταφορά Παραγγελίας</Link>.</p>
+      </InfoBox>
+
       <div className="flex justify-center">
         <img src="https://media.base44.com/images/public/6a06d65e120e7e74497bab7a/16d53fc19_.png" alt="Μενού από τις τρεις γραμμές — Συγχώνευση παραγγελιών" className="w-52 h-auto rounded-lg border border-gray-200" />
       </div>
