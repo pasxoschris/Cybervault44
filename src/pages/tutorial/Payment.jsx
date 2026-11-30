@@ -73,7 +73,7 @@ export default function Payment() {
       </div>
 
       <InfoBox icon="ℹ️" title="Μετά την πληρωμή" variant="info">
-        Μετά την πληρωμή η παραγγελία <strong>κλείνει αυτόματα</strong> και τη βρίσκεις στις <strong>Παραγγελίες Βάρδιας</strong>, εκτός αν πληρώσεις από την <Link to="/tutorial/edit-order" className="underline font-semibold">Επεξεργασία Παραγγελίας</Link>.
+        Μετά την πληρωμή η παραγγελία <strong>κλείνει αυτόματα</strong> και τη βρίσκεις στις <strong>Παραγγελίες Βάρδιας</strong>, εκτός αν πληρώσεις από την <Link to="/tutorial/edit-order" className="underline font-semibold">Επεξεργασία Παραγγελίας</Link>. Το ίδιο ισχύει και στο <strong>Split Payments</strong>, όταν ολοκληρωθεί η τελευταία πληρωμή.
       </InfoBox>
 
       <InfoBox icon="ℹ️" title="Πληρώθηκε με λάθος τρόπο;" variant="info">
