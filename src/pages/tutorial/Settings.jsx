@@ -4,7 +4,7 @@ import { InfoBox, SectionTitle } from "../../components/tutorial/StepCard";
 import {
   LayoutGrid, Printer, Receipt, ClipboardList, CreditCard, History, FileText, ScanBarcode, Monitor,
   ListChecks, UtensilsCrossed, FilePlus, EyeOff, Star, Heart, Layers, Coins, Smartphone,
-  MessageSquare, QrCode, Store, Tablet, User, LogOut, CalendarCheck, ChevronRight,
+  MessageSquare, QrCode, Store, Tablet, User, LogOut, CalendarCheck, ChevronRight, Pencil,
 } from "lucide-react";
 
 // Η σειρά και τα μπλοκ ακολουθούν την οθόνη «Ρυθμίσεις (Όνομα Χρήστη)» της εφαρμογής.
@@ -21,6 +21,7 @@ const settingBlocks = [
     { label: "Zebra Scanners", desc: "", icon: ScanBarcode, type: "open" },
     { label: "Οθόνες Κουζίνας", desc: "", icon: Monitor, type: "open" },
     { label: "Κατηγορίες Μενού", desc: "", icon: ListChecks, type: "open" },
+    { label: "Συνοδευτικά σε μια σελίδα", desc: "Όλα τα συνοδευτικά του προϊόντος σε μία σελίδα", icon: Pencil, type: "toggle" },
     { label: "Τιμοκατάλογος", desc: "Επιλογή Τιμοκαταλόγου (Βασικός, Take away κτλ)", icon: UtensilsCrossed, type: "open" },
     { label: "Επιλογή Τιμοκαταλόγου σε Νέα Παραγγελία", desc: "", icon: FilePlus, type: "toggle" },
     { label: "Απόκρυψη Τιμοκαταλόγου στην Εκτύπωση", desc: "", icon: EyeOff, type: "toggle" },
