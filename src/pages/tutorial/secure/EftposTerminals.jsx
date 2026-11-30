@@ -105,9 +105,18 @@ export default function EftposTerminals() {
         </ol>
       </StepCard>
 
-      <StepCard title="Στο Secure">
-        <p>Η Viva θέλει <strong>μόνο το Terminal ID</strong>, χωρίς Registration ID. Στο <strong>Device Protocol</strong> διάλεξε <strong>Viva Rest API</strong>.</p>
+      <StepCard title="Στο Secure: Device Protocol">
+        <p>Η Viva υπάρχει ως <strong>τερματικό</strong> ή ως <strong>εφαρμογή στο κινητό</strong>. Στο <strong>Device Protocol</strong> διάλεξε:</p>
+        <ul className="list-disc pl-5 mt-2 space-y-1">
+          <li><strong>Τερματικό Viva:</strong> <strong>REST API</strong>. Στο Register Device βάζεις <strong>μόνο το Terminal ID</strong>, χωρίς Registration ID.</li>
+          <li><strong>Εφαρμογή Viva στο κινητό:</strong> <strong>Terminal App</strong>. Δεν χρειάζεται Terminal ID. Στην πληρωμή εμφανίζεται ένα παράθυρο και ανοίγει αυτόματα η εφαρμογή της Viva στο ίδιο κινητό, μαζί με τη Spotlight.</li>
+        </ul>
       </StepCard>
+
+      <InfoBox icon="⚠️" title="Δήλωσε το σωστό: REST API ή Terminal App" variant="warning">
+        <p>Αν το κατάστημα έχει <strong>τερματικό Viva</strong> και δηλώσεις <strong>Terminal App</strong>, η εφαρμογή προσπαθεί να βρει την εφαρμογή της Viva στο κινητό και η πληρωμή κολλάει.</p>
+        <p className="mt-2">Για να ξεκλειδώσει η παραγγελία, κράτα τα <strong>κέρματα πατημένα για 10 δευτερόλεπτα</strong> → «Αφαίρεση ελέγχου εκκρεμών συναλλαγών και ξεκλείδωμα παραγγελίας;» → <strong>«Ναι»</strong>. Μετά διόρθωσε το Device Protocol στο Secure και κάνε <strong>Συγχρονισμό</strong>.</p>
+      </InfoBox>
 
       <SectionTitle>Cardlink</SectionTitle>
 
