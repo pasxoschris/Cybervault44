@@ -90,7 +90,7 @@ export default function Login() {
             <p>Μετά τη σύνδεση με το κατάστημα, θα σου ζητηθεί να συνδεθείς με όνομα χρήστη και τον κωδικό που σου έχει φτιάξει ο διαχειριστής:</p>
             <div className="mt-3 flex justify-center mb-3">
               <img
-                src="https://media.base44.com/images/public/6a06d65e120e7e74497bab7a/13535f3c269fadf22c5b91eec05b5936_login-user-358.webp"
+                src="https://media.base44.com/images/public/6a06d65e120e7e74497bab7a/ca56efb4c41a85778eaf17467314cf49_login-user-358-katastima.webp"
                 alt="Οθόνη σύνδεσης χρήστη"
                 className="w-full max-w-sm rounded-2xl shadow-md border border-border cursor-zoom-in hover:opacity-90 transition-opacity"
                 onClick={e => zoomOverlay(e.target.src)}
@@ -126,7 +126,7 @@ export default function Login() {
           </StepCard>
           <SectionTitle>Αλλαγή Θέσης/Συσκευής Χρήστη (POS)</SectionTitle>
           <StepCard number="1" title="Δες το κατάστημα – θέση">
-            <p>Στο κάτω μέρος της οθόνης <strong>«Σύνδεση Χρήστη»</strong> βλέπεις το <strong>κατάστημα – θέση</strong> (π.χ. «LS DEMO - Θέση 1»).</p>
+            <p>Στο κάτω μέρος της οθόνης <strong>«Σύνδεση Χρήστη»</strong> βλέπεις το <strong>κατάστημα – θέση</strong> (π.χ. «Κατάστημα - Θέση 1»).</p>
           </StepCard>
           <StepCard number="2" title="Πάτα το">
             <p>Ανοίγει η λίστα <strong>«Συσκευές για [κατάστημα]»</strong>.</p>

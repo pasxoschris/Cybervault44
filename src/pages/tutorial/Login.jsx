@@ -51,7 +51,7 @@ export default function Login() {
 
       <SectionTitle>Αλλαγή Θέσης/Συσκευής Χρήστη (POS)</SectionTitle>
       <StepCard number="1" title="Δες το κατάστημα – θέση">
-        <p>Στο κάτω μέρος της οθόνης <strong>«Σύνδεση Χρήστη»</strong> βλέπεις το <strong>κατάστημα – θέση</strong> (π.χ. «LS DEMO - Θέση 1»).</p>
+        <p>Στο κάτω μέρος της οθόνης <strong>«Σύνδεση Χρήστη»</strong> βλέπεις το <strong>κατάστημα – θέση</strong> (π.χ. «Κατάστημα - Θέση 1»).</p>
       </StepCard>
       <StepCard number="2" title="Πάτα το κατάστημα – θέση">
         <p>Ανοίγει η λίστα <strong>«Συσκευές για [κατάστημα]»</strong>.</p>
