@@ -39,7 +39,7 @@ export default function Installation() {
       <StepCard number="2" title="Αναζήτηση για Spotlight POS">
         <div className="flex items-center gap-3">
           <img
-            src="https://media.base44.com/images/public/69f588f4590b173a2970ddb4/c5b6c58e9_SpotlightPos_icon.png"
+            src="https://media.base44.com/images/public/6a06d65e120e7e74497bab7a/9c6e658a8378a888b459a5b661b5d830_spotlight-icon-358.webp"
             alt="SpotlightPOS"
             className="w-10 h-10 rounded-xl flex-shrink-0 shadow"
           />

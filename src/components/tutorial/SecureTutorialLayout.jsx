@@ -28,7 +28,7 @@ export default function SecureTutorialLayout({ children, title, subtitle }) {
       <div className="sticky top-0 z-10 border-b border-white/10" style={{ background: "#1E1B3A" }}>
         <div className="max-w-3xl mx-auto px-4 py-2.5 flex items-center gap-3">
           <img
-            src="https://media.base44.com/images/public/69f588f4590b173a2970ddb4/c5b6c58e9_SpotlightPos_icon.png"
+            src="https://media.base44.com/images/public/6a06d65e120e7e74497bab7a/9c6e658a8378a888b459a5b661b5d830_spotlight-icon-358.webp"
             alt="SpotlightPOS"
             className="w-7 h-7 rounded-lg flex-shrink-0"
           />
