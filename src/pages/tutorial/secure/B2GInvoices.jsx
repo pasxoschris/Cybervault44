@@ -91,6 +91,15 @@ export default function B2GInvoices() {
         <p>Τα BT-11, BT-12, BT-46 και τα στοιχεία παράδοσης σού τα δίνει ο <strong>Δημόσιος φορέας</strong> που παραλαμβάνει το τιμολόγιο. Ζήτα τα από αυτόν πριν ξεκινήσεις.</p>
       </InfoBox>
 
+      <InfoBox icon="⚠️" title="Σφάλμα «GEN_NO_RECORDS_FOUND» στην έκδοση" variant="warning">
+        <p>Αν βγει <strong>«checkKEDContractingAuthority error: GEN_NO_RECORDS_FOUND»</strong>, το Κέντρο Διαλειτουργικότητας (ΚΕΔ) δεν βρήκε τον <strong>Αριθμό Αναθέτουσας Αρχής (BT-46)</strong>. Έλεγξε:</p>
+        <ol className="list-decimal pl-5 mt-2 space-y-1">
+          <li><strong>Τον κωδικό:</strong> πρέπει να είναι ο κωδικός του φορέα στο <strong>Μητρώο Αναθετουσών Αρχών Ηλεκτρονικής Τιμολόγησης</strong>. Ζήτα τον από το λογιστήριο του φορέα.</li>
+          <li><strong>Την πληκτρολόγηση:</strong> ελληνικά και λατινικά γράμματα που μοιάζουν (π.χ. Ε / E) δεν είναι το ίδιο. Κάνε αντιγραφή-επικόλληση από το έγγραφο του φορέα.</li>
+          <li><strong>Τον ΑΦΜ στα Στοιχεία Τιμολογίου:</strong> πρέπει να είναι ο ΑΦΜ του <strong>φορέα</strong>, γιατί ο κωδικός πρέπει να αντιστοιχεί σε αυτόν.</li>
+        </ol>
+      </InfoBox>
+
       <StepCard number="9" title="Line Items">
         <ul className="list-disc pl-5 space-y-1">
           <li><strong>Προϊόν</strong>: αναζήτησε το προϊόν που έφτιαξες για το τιμολόγιο.</li>
