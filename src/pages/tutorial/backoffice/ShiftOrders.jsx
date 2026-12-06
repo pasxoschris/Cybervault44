@@ -16,7 +16,7 @@ export default function BackofficeShiftOrders() {
 
       <SectionTitle>Ενεργοποίηση</SectionTitle>
       <StepCard number="1" title="Άνοιξε το κατάστημα">
-        <p>Στις πίσω ρυθμίσεις άνοιξε την <strong>Επεξεργασία Καταστήματος</strong> στην καρτέλα <strong>Πληροφορίες</strong>.</p>
+        <p>Στις πίσω ρυθμίσεις πήγαινε <strong>Διαχειριστής → Καταστήματα</strong>, άνοιξε την <strong>Επεξεργασία Καταστήματος</strong> και την καρτέλα <strong>Πληροφορίες</strong>.</p>
       </StepCard>
       <StepCard number="2" title="Ενότητα «Άλλες Υπηρεσίες»">
         <p>Κατέβα στην ενότητα <strong>Άλλες Υπηρεσίες</strong>. Είναι η δεύτερη γραμμή, κάτω από το «Αρχικό Ταμείο».</p>

@@ -7,7 +7,7 @@ export default function BackofficeRequests() {
   return (
     <BackofficeTutorialLayout title="Αίτημα → διακόπτης" subtitle="Τι ζητάει ο Διαχειριστής ή τι δεν βλέπει, και ποιον διακόπτη ανοίγεις">
       <InfoBox icon="ℹ️" title="Πώς διαβάζεται" variant="info">
-        <p>Όλοι οι διακόπτες είναι στην <strong>Επεξεργασία Καταστήματος → Πληροφορίες</strong>, στην ενότητα της τρίτης στήλης. Μετά την αλλαγή πάτα <strong>Αποθήκευση</strong>. Στο Secure αυτές οι λειτουργίες έχουν το σήμα 🔓.</p>
+        <p>Όλοι οι διακόπτες είναι στην <strong>Διαχειριστής → Καταστήματα → Επεξεργασία Καταστήματος → Πληροφορίες</strong>, στην ενότητα της τρίτης στήλης. Μετά την αλλαγή πάτα <strong>Αποθήκευση</strong>. Στο Secure αυτές οι λειτουργίες έχουν το σήμα 🔓.</p>
       </InfoBox>
 
       <div className="bg-white border border-gray-200 rounded-2xl p-5 overflow-x-auto">

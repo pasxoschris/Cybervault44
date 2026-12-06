@@ -7,7 +7,7 @@ export default function BackofficeCash() {
   return (
     <BackofficeTutorialLayout title="Ταμείο και εξόφληση" subtitle="Αρχικό ταμείο, πληρωμή επί πιστώσει, φιλοδωρήματα">
       <InfoBox icon="ℹ️" title="Πού βρίσκονται" variant="info">
-        <p>Στην <strong>Επεξεργασία Καταστήματος → Πληροφορίες → Άλλες Υπηρεσίες</strong>. Μετά από κάθε αλλαγή πάτα <strong>Αποθήκευση</strong>.</p>
+        <p>Στο <strong>Διαχειριστής → Καταστήματα → Επεξεργασία Καταστήματος → Πληροφορίες → Άλλες Υπηρεσίες</strong>. Μετά από κάθε αλλαγή πάτα <strong>Αποθήκευση</strong>.</p>
       </InfoBox>
 
       <StepCard title="Αρχικό Ταμείο">

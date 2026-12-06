@@ -7,7 +7,7 @@ export default function BackofficeReceipts() {
   return (
     <BackofficeTutorialLayout title="Αποδείξεις" subtitle="Έκδοση, εκτύπωση και τι τυπώνεται πάνω στην απόδειξη">
       <InfoBox icon="ℹ️" title="Πού βρίσκονται" variant="info">
-        <p>Στην <strong>Επεξεργασία Καταστήματος → Πληροφορίες</strong>, σε δύο ενότητες: <strong>Ρυθμίσεις</strong> και <strong>Άλλες Υπηρεσίες</strong>. Μετά από κάθε αλλαγή πάτα <strong>Αποθήκευση</strong>.</p>
+        <p>Στο <strong>Διαχειριστής → Καταστήματα → Επεξεργασία Καταστήματος → Πληροφορίες</strong>, σε δύο ενότητες: <strong>Ρυθμίσεις</strong> και <strong>Άλλες Υπηρεσίες</strong>. Μετά από κάθε αλλαγή πάτα <strong>Αποθήκευση</strong>.</p>
       </InfoBox>
 
       <SectionTitle>Ενότητα «Ρυθμίσεις»</SectionTitle>
