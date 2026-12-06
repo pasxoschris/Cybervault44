@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import BackofficeTutorialLayout from "@/components/tutorial/BackofficeTutorialLayout";
 import { StepCard, InfoBox, SectionTitle } from "@/components/tutorial/StepCard";
+import BackofficeSyncNote from "@/components/tutorial/BackofficeSyncNote";
 
 export default function BackofficeShiftOrders() {
   return (
@@ -24,6 +25,8 @@ export default function BackofficeShiftOrders() {
       <StepCard number="3" title="Άνοιξε το «Παραγγελίες Βάρδιας»">
         <p>Γύρισε τον διακόπτη σε <strong>ON</strong> και πάτα <strong>Αποθήκευση</strong> κάτω δεξιά.</p>
       </StepCard>
+
+      <BackofficeSyncNote />
 
       <SectionTitle>Πότε το ζητάνε</SectionTitle>
       <StepCard title="Συνηθισμένα αιτήματα">

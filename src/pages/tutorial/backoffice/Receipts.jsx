@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import BackofficeTutorialLayout from "@/components/tutorial/BackofficeTutorialLayout";
 import { StepCard, InfoBox, SectionTitle } from "@/components/tutorial/StepCard";
+import BackofficeSyncNote from "@/components/tutorial/BackofficeSyncNote";
 
 export default function BackofficeReceipts() {
   return (
@@ -9,6 +10,8 @@ export default function BackofficeReceipts() {
       <InfoBox icon="ℹ️" title="Πού βρίσκονται" variant="info">
         <p>Στο <strong>Διαχειριστής → Καταστήματα → Επεξεργασία Καταστήματος → Πληροφορίες</strong>, σε δύο ενότητες: <strong>Ρυθμίσεις</strong> και <strong>Άλλες Υπηρεσίες</strong>. Μετά από κάθε αλλαγή πάτα <strong>Αποθήκευση</strong>.</p>
       </InfoBox>
+
+      <BackofficeSyncNote />
 
       <SectionTitle>Ενότητα «Ρυθμίσεις»</SectionTitle>
       <StepCard title="Έκδοση αποδείξεων">

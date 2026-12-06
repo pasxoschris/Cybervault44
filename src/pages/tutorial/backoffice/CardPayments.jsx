@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import BackofficeTutorialLayout from "@/components/tutorial/BackofficeTutorialLayout";
 import { StepCard, InfoBox, SectionTitle } from "@/components/tutorial/StepCard";
+import BackofficeSyncNote from "@/components/tutorial/BackofficeSyncNote";
 
 export default function BackofficeCardPayments() {
   return (
@@ -18,6 +19,8 @@ export default function BackofficeCardPayments() {
       <StepCard number="1" title="Ενεργοποίησε τον πάροχο του καταστήματος">
         <p>Στο <strong>Διαχειριστής → Καταστήματα → Επεξεργασία Καταστήματος → Πληροφορίες → EFTPOS Providers</strong> άνοιξε τον πάροχο που έχει το κατάστημα (π.χ. Viva, Cardlink, Nexi, Epay, Worldline) και πάτα <strong>Αποθήκευση</strong>.</p>
       </StepCard>
+
+      <BackofficeSyncNote />
       <StepCard number="2" title="Δήλωσε το τερματικό στο Secure">
         <p>Στο Secure, στα <strong>Other Devices</strong>, πρόσθεσε το τερματικό ως συσκευή τύπου <strong>EFTPOS</strong>. Βήματα ανά πάροχο: μάθημα <Link to="/tutorial/secure/f-eftpos" className="underline font-semibold">7.3.1 Τερματικά POS τράπεζας</Link>.</p>
       </StepCard>

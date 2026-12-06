@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import BackofficeTutorialLayout from "@/components/tutorial/BackofficeTutorialLayout";
 import { StepCard, InfoBox, SectionTitle } from "@/components/tutorial/StepCard";
+import BackofficeSyncNote from "@/components/tutorial/BackofficeSyncNote";
 
 export default function BackofficeCash() {
   return (
@@ -9,6 +10,8 @@ export default function BackofficeCash() {
       <InfoBox icon="ℹ️" title="Πού βρίσκονται" variant="info">
         <p>Στο <strong>Διαχειριστής → Καταστήματα → Επεξεργασία Καταστήματος → Πληροφορίες → Άλλες Υπηρεσίες</strong>. Μετά από κάθε αλλαγή πάτα <strong>Αποθήκευση</strong>.</p>
       </InfoBox>
+
+      <BackofficeSyncNote />
 
       <StepCard title="Αρχικό Ταμείο">
         <p>Όταν είναι ON, στην <strong>Έναρξη Βάρδιας</strong> η εφαρμογή ζητάει το <strong>αρχικό ποσό μετρητών</strong> στο ταμείο. Όταν είναι OFF, ρωτάει μόνο αν θέλει να ξεκινήσει νέα βάρδια.</p>

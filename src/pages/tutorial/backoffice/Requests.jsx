@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import BackofficeTutorialLayout from "@/components/tutorial/BackofficeTutorialLayout";
 import { StepCard, InfoBox, SectionTitle } from "@/components/tutorial/StepCard";
+import BackofficeSyncNote from "@/components/tutorial/BackofficeSyncNote";
 
 export default function BackofficeRequests() {
   return (
@@ -9,6 +10,8 @@ export default function BackofficeRequests() {
       <InfoBox icon="ℹ️" title="Πώς διαβάζεται" variant="info">
         <p>Όλοι οι διακόπτες είναι στην <strong>Διαχειριστής → Καταστήματα → Επεξεργασία Καταστήματος → Πληροφορίες</strong>, στην ενότητα της τρίτης στήλης. Μετά την αλλαγή πάτα <strong>Αποθήκευση</strong>. Στο Secure αυτές οι λειτουργίες έχουν το σήμα 🔓.</p>
       </InfoBox>
+
+      <BackofficeSyncNote />
 
       <div className="bg-white border border-gray-200 rounded-2xl p-5 overflow-x-auto">
         <table className="w-full text-sm" style={{ fontFamily: "Inter, sans-serif" }}>
