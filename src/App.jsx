@@ -62,6 +62,11 @@ import SecureFoodTypes from './pages/tutorial/secure/FoodTypes';
 import SecureCourses from './pages/tutorial/secure/Courses';
 import SecureTimeZonesStats from './pages/tutorial/secure/TimeZonesStats';
 import SecureStoreSettings from './pages/tutorial/secure/StoreSettings';
+import BackofficeShiftOrders from './pages/tutorial/backoffice/ShiftOrders';
+import BackofficeReceipts from './pages/tutorial/backoffice/Receipts';
+import BackofficeCash from './pages/tutorial/backoffice/Cash';
+import BackofficeCardPayments from './pages/tutorial/backoffice/CardPayments';
+import BackofficeRequests from './pages/tutorial/backoffice/Requests';
 import SecureBrands from './pages/tutorial/secure/Brands';
 import SecureFavorites from './pages/tutorial/secure/Favorites';
 import SecureCombos from './pages/tutorial/secure/Combos';
@@ -245,6 +250,11 @@ const AuthenticatedApp = () => {
       <Route path="/tutorial/secure/f-printers" element={<SecurePrinters />} />
       <Route path="/tutorial/secure/c-order-flow" element={<OrderFlow />} />
       <Route path="/tutorial/secure/*" element={<PlaceholderLesson />} />
+      <Route path="/tutorial/backoffice/t-shift-orders" element={<BackofficeShiftOrders />} />
+      <Route path="/tutorial/backoffice/t-receipts" element={<BackofficeReceipts />} />
+      <Route path="/tutorial/backoffice/t-cash" element={<BackofficeCash />} />
+      <Route path="/tutorial/backoffice/t-card-payments" element={<BackofficeCardPayments />} />
+      <Route path="/tutorial/backoffice/t-requests" element={<BackofficeRequests />} />
       <Route path="/tutorial/backoffice/*" element={<PlaceholderLesson />} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
