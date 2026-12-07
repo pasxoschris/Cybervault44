@@ -448,39 +448,23 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
     }
   };
 
-  // Οπισθόφυλλο: ίδιο φόντο με το εξώφυλλο, ευχή και διεύθυνση του online οδηγού
-  const drawBackCover = () => {
+  // Οπισθόφυλλο: λευκή σελίδα μόνο με το λογότυπο της CyberVault στο κέντρο
+  const drawBackCover = (logoImages) => {
     if (P.rightPages && doc.getNumberOfPages() % 2 === 0) addBlank();
     doc.addPage();
     blankPages.add(doc.getNumberOfPages());
-    drawGradient();
-    const cursor = { v: PH * 0.42 };
-    const centered = (text, size, color, bold = false) => {
-      wrapRich(doc, sanitize(bold ? `**${text}**` : text), C.titleMaxW, size).forEach((tokens) => {
-        drawRich(doc, tokens, PW / 2, cursor.v, size, color, "center");
-        cursor.v += lineH(size);
-      });
-    };
-    centered("Καλή βάρδια!", C.title, [255, 255, 255], true);
-    cursor.v += C.afterTitle;
-    centered(MANUAL_META.subtitleLong, C.subtitleLong, [216, 206, 236]);
-    cursor.v += C.afterSubtitleLong + 2;
-    doc.setDrawColor(255, 255, 255);
-    doc.setLineWidth(0.4);
-    doc.line(PW / 2 - C.dividerHalf, cursor.v, PW / 2 + C.dividerHalf, cursor.v);
-    cursor.v += 8;
-    centered("Το υλικό online και ο assistant:", C.subtitleLong, [238, 232, 248]);
-    if (MANUAL_CLOSING.link) {
-      setFont(doc, false, C.subtitleLong);
-      doc.setTextColor(255, 255, 255);
-      doc.text(MANUAL_CLOSING.link.label, PW / 2, cursor.v, { align: "center" });
-      const w = doc.getTextWidth(MANUAL_CLOSING.link.label);
-      doc.link(PW / 2 - w / 2 - 1, cursor.v - 4.5, w + 2, 7.5, { url: MANUAL_CLOSING.link.url });
-      cursor.v += lineH(C.subtitleLong);
-    }
-    setFont(doc, false, S.footer);
-    doc.setTextColor(226, 218, 240);
-    doc.text(sanitize(MANUAL_META.footer), PW / 2, PH - MB + 4, { align: "center" });
+    const i = MANUAL_META.logos.findIndex((logo) => logo.name === "CyberVault");
+    const dataUrl = i >= 0 ? logoImages[i] : null;
+    if (!dataUrl) return;
+    const props = doc.getImageProperties(dataUrl);
+    const ratio = props.height / props.width;
+    const h = C.logoH * 1.6;
+    const w = h / ratio;
+    const x = (PW - w) / 2;
+    const yTop = (PH - h) / 2;
+    doc.addImage(dataUrl, props.fileType || "PNG", x, yTop, w, h);
+    const url = MANUAL_META.logos[i].url;
+    if (url) doc.link(x, yTop, w, h, { url });
   };
 
   const drawCover = async (logoImages) => {
@@ -856,7 +840,7 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
   }
 
   drawClosing();
-  drawBackCover();
+  drawBackCover(logoImages);
 
   const extra = drawToc(entries, tocStart, tocPages);
   attachJourneyLinks(journeyRects, entries, extra);
