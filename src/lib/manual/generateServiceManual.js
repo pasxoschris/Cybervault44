@@ -575,7 +575,7 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
       const indent = r * 2 + 4;
       const titleLines = wrapRich(doc, sanitize(`${step.n}. ${step.title}`), CW - indent, J.stepTitle);
       const hintLines = wrapRich(doc, sanitize(step.hint), CW - indent, J.hint);
-      const refLines = wrapRich(doc, sanitize(journeyChapterRef(step)), CW - indent, J.ref);
+      const refLines = wrapRich(doc, sanitize(journeyChapterRef(step)), CW - indent - 18, J.ref);
       const extraLines = step.extraRefs?.length
         ? wrapRich(doc, sanitize(step.extraRefs.join(' · ')), CW - indent, J.ref)
         : [];
