@@ -220,6 +220,10 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
 
   const y = { v: MT };
   const newPage = () => { doc.addPage(); y.v = MT; };
+  // Εκτύπωση διπλής όψης: οι ενότητες ξεκινούν σε δεξιά (μονή) σελίδα· οι κενές σελίδες μένουν χωρίς υποσέλιδο
+  const blankPages = new Set();
+  const addBlank = () => { doc.addPage(); blankPages.add(doc.getNumberOfPages()); };
+  const toRightPage = () => { if (P.rightPages && doc.getNumberOfPages() % 2 === 1) addBlank(); };
   const ensure = (h) => { if (y.v + h > BOTTOM) newPage(); };
 
   const paragraph = (text, { size = S.body, indent = 0, color = BODY, gap = 3, spacing = 1.1 } = {}) => {
@@ -434,6 +438,51 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
     loadImageDataUrl(`https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&data=${encodeURIComponent(url)}`).
     catch(() => null);
 
+  const drawGradient = () => {
+    const bands = 240;
+    for (let i = 0; i < bands; i += 1) {
+      const t = i / (bands - 1);
+      const color = GRADIENT[0].map((v, k) => Math.round(v + (GRADIENT[1][k] - v) * t));
+      doc.setFillColor(color[0], color[1], color[2]);
+      doc.rect(0, (PH / bands) * i, PW, PH / bands + 0.3, "F");
+    }
+  };
+
+  // Οπισθόφυλλο: ίδιο φόντο με το εξώφυλλο, ευχή και διεύθυνση του online οδηγού
+  const drawBackCover = () => {
+    if (P.rightPages && doc.getNumberOfPages() % 2 === 0) addBlank();
+    doc.addPage();
+    blankPages.add(doc.getNumberOfPages());
+    drawGradient();
+    const cursor = { v: PH * 0.42 };
+    const centered = (text, size, color, bold = false) => {
+      wrapRich(doc, sanitize(bold ? `**${text}**` : text), C.titleMaxW, size).forEach((tokens) => {
+        drawRich(doc, tokens, PW / 2, cursor.v, size, color, "center");
+        cursor.v += lineH(size);
+      });
+    };
+    centered("Καλή βάρδια!", C.title, [255, 255, 255], true);
+    cursor.v += C.afterTitle;
+    centered(MANUAL_META.subtitleLong, C.subtitleLong, [216, 206, 236]);
+    cursor.v += C.afterSubtitleLong + 2;
+    doc.setDrawColor(255, 255, 255);
+    doc.setLineWidth(0.4);
+    doc.line(PW / 2 - C.dividerHalf, cursor.v, PW / 2 + C.dividerHalf, cursor.v);
+    cursor.v += 8;
+    centered("Το υλικό online και ο assistant:", C.subtitleLong, [238, 232, 248]);
+    if (MANUAL_CLOSING.link) {
+      setFont(doc, false, C.subtitleLong);
+      doc.setTextColor(255, 255, 255);
+      doc.text(MANUAL_CLOSING.link.label, PW / 2, cursor.v, { align: "center" });
+      const w = doc.getTextWidth(MANUAL_CLOSING.link.label);
+      doc.link(PW / 2 - w / 2 - 1, cursor.v - 4.5, w + 2, 7.5, { url: MANUAL_CLOSING.link.url });
+      cursor.v += lineH(C.subtitleLong);
+    }
+    setFont(doc, false, S.footer);
+    doc.setTextColor(226, 218, 240);
+    doc.text(sanitize(MANUAL_META.footer), PW / 2, PH - MB + 4, { align: "center" });
+  };
+
   const drawCover = async (logoImages) => {
     const bands = 240;
     for (let i = 0; i < bands; i += 1) {
@@ -501,6 +550,7 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
   // Επιστρέφει τα ορθογώνια κάθε βήματος, ώστε να μπουν μετά οι σύνδεσμοι στα κεφάλαια.
   const drawJourney = (iconImages) => {
     const J = P.journey;
+    toRightPage();
     doc.addPage();
     y.v = MT;
     const rects = [];
@@ -551,6 +601,7 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
       doc.setFillColor(91, 33, 182);
       doc.circle(ML + r, cy, r, 'F');
 
+      let refAt = null;
       const iconPng = iconImages[i];
       if (iconPng) {
         const s = r * 1.25;
@@ -569,8 +620,9 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
         drawRich(doc, tokens, ML + indent, y.v, J.hint, BODY);
         y.v += lineH(J.hint);
       });
-      refLines.forEach((tokens) => {
+      refLines.forEach((tokens, k) => {
         drawRich(doc, tokens, ML + indent, y.v, J.ref, PURPLE);
+        if (k === 0) refAt = { page: doc.getNumberOfPages(), y: y.v };
         y.v += lineH(J.ref);
       });
       extraLines.forEach((tokens) => {
@@ -578,7 +630,7 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
         y.v += lineH(J.ref);
       });
 
-      rects.push({ page: doc.getNumberOfPages(), x: ML, y: top, w: CW, h: height, chapter: step.chapter });
+      rects.push({ page: doc.getNumberOfPages(), x: ML, y: top, w: CW, h: height, chapter: step.chapter, refAt });
       y.v += J.rowGap;
     });
 
@@ -592,10 +644,18 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
       if (!entry) return;
       doc.setPage(rect.page);
       doc.link(rect.x, rect.y, rect.w, rect.h, { pageNumber: entry.page + extra });
+      // Αριθμός σελίδας του κεφαλαίου, δεξιά στη γραμμή της αναφοράς
+      if (rect.refAt) {
+        doc.setPage(rect.refAt.page);
+        setFont(doc, true, P.journey.ref);
+        doc.setTextColor(PURPLE[0], PURPLE[1], PURPLE[2]);
+        doc.text(`σελ. ${entry.page + extra}`, PW - MR, rect.refAt.y, { align: "right" });
+      }
     });
   };
 
   const chapterStart = (number, chapter) => {
+    toRightPage();
     doc.addPage();
     y.v = MT;
     counter.value = 0;
@@ -639,6 +699,7 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
 
   // Πληροφοριακή σελίδα: υλικό χωρίς αρίθμηση κεφαλαίου και εκτός Περιεχομένων
   const drawInfoChapter = async (chapter) => {
+    toRightPage();
     doc.addPage();
     y.v = MT;
     counter.value = 0;
@@ -666,6 +727,7 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
 
   // Καταληκτική σελίδα (χωρίς αρίθμηση κεφαλαίου, εκτός Περιεχομένων): online υλικό & assistant
   const drawClosing = () => {
+    toRightPage();
     doc.addPage();
     y.v = MT;
 
@@ -681,15 +743,17 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
     (MANUAL_CLOSING.links || []).forEach((link) => drawClosingLink(link));
   };
 
-  const drawToc = (entries, tocStart) => {
-    const rowStep = S.tocRow * 0.7056;
-    const rowsPerPage = Math.max(1, Math.floor((BOTTOM - MT - 20) / rowStep));
+  const tocRowStep = S.tocRow * 0.7056;
+  const tocRowsPerPage = Math.max(1, Math.floor((BOTTOM - MT - 20) / tocRowStep));
+  const drawToc = (entries, tocStart, reserved = 1) => {
+    const rowStep = tocRowStep;
+    const rowsPerPage = tocRowsPerPage;
     const chunks = [];
     for (let i = 0; i < entries.length; i += rowsPerPage) chunks.push(entries.slice(i, i + rowsPerPage));
 
     // Οι σελίδες των κεφαλαίων μετατοπίζονται όταν τα Περιεχόμενα πιάνουν >1 σελίδα
-    const extra = chunks.length - 1;
-    for (let i = 0; i < extra; i += 1) doc.insertPage(tocStart + 1 + i);
+    const extra = Math.max(0, chunks.length - reserved);
+    for (let i = 0; i < extra; i += 1) doc.insertPage(tocStart + reserved + i);
 
     let globalIndex = 0;
     chunks.forEach((chunk, index) => {
@@ -747,6 +811,7 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
   const drawFooters = (tocStart) => {
     const total = doc.getNumberOfPages();
     for (let p = tocStart; p <= total; p += 1) {
+      if (blankPages.has(p)) continue;
       doc.setPage(p);
       doc.setDrawColor(230, 232, 238);
       doc.setLineWidth(0.3);
@@ -768,8 +833,11 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
   }));
   const journeyRects = drawJourney(journeyIcons);
 
+  // Σελίδες Περιεχομένων (συμπληρώνονται στο τέλος) — δεσμεύονται από πριν, ώστε να μη μετακινηθούν τα κεφάλαια
+  toRightPage();
   const tocStart = doc.getNumberOfPages() + 1;
-  doc.addPage(); // σελίδα Περιεχομένων (συμπληρώνεται στο τέλος)
+  const tocPages = Math.max(1, Math.ceil(MANUAL_CHAPTERS.length / tocRowsPerPage));
+  for (let i = 0; i < tocPages; i += 1) doc.addPage();
 
   const entries = [];
   for (let i = 0; i < MANUAL_CHAPTERS.length; i += 1) {
@@ -788,8 +856,9 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
   }
 
   drawClosing();
+  drawBackCover();
 
-  const extra = drawToc(entries, tocStart);
+  const extra = drawToc(entries, tocStart, tocPages);
   attachJourneyLinks(journeyRects, entries, extra);
   drawFooters(tocStart);
 

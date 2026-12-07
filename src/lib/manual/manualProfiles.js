@@ -3,6 +3,7 @@
 export const MANUAL_PROFILES = {
   print: {
     id: 'print',
+    rightPages: true, // εκτύπωση διπλής όψης: κάθε ενότητα σε δεξιά σελίδα
     fileName: 'SpotlightPOS-Service-Mode-Manual.pdf',
     pageW: 210,
     pageH: 297,
