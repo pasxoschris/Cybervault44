@@ -448,6 +448,42 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
     }
   };
 
+  // Σελίδα ελέγχου εκπαίδευσης (μόνο στην εκτύπωση): όλα τα κεφάλαια με κουτάκι για τσεκάρισμα
+  const drawChecklist = (entries) => {
+    toRightPage();
+    doc.addPage();
+    y.v = MT;
+    drawSection("Πρόοδος εκπαίδευσης");
+    paragraph("Τσέκαρε κάθε κεφάλαιο όταν ολοκληρωθεί το μάθημα.", { size: S.chapterSubtitle, color: [122, 114, 142], gap: 6 });
+    const rowH = S.tocRow * 0.78;
+    const box = S.tocRow * 0.36;
+    const rows = [];
+    entries.forEach((entry, i) => {
+      ensure(rowH);
+      doc.setDrawColor(INK[0], INK[1], INK[2]);
+      doc.setLineWidth(0.35);
+      doc.rect(ML, y.v - box + 0.6, box, box);
+      setFont(doc, false, S.tocRow);
+      doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+      doc.text(sanitize(`${i + 1}. ${entry.title}`), ML + box + 4, y.v);
+      doc.setDrawColor(226, 232, 240);
+      doc.setLineWidth(0.2);
+      doc.line(ML + box + 4, y.v + 2.2, PW - MR, y.v + 2.2);
+      rows.push({ page: doc.getNumberOfPages(), y: y.v, entry });
+      y.v += rowH;
+    });
+    return rows;
+  };
+
+  const drawChecklistPages = (rows, extra) => {
+    rows.forEach((row) => {
+      doc.setPage(row.page);
+      setFont(doc, true, S.tocRow);
+      doc.setTextColor(INK[0], INK[1], INK[2]);
+      doc.text(`σελ. ${row.entry.page + extra}`, PW - MR, row.y, { align: "right" });
+    });
+  };
+
   // Οπισθόφυλλο: λευκή σελίδα μόνο με το λογότυπο της CyberVault στο κέντρο
   const drawBackCover = (logoImages) => {
     if (P.rightPages && doc.getNumberOfPages() % 2 === 0) addBlank();
@@ -840,10 +876,12 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
   }
 
   drawClosing();
+  const checklistRows = P.rightPages ? drawChecklist(entries) : [];
   drawBackCover(logoImages);
 
   const extra = drawToc(entries, tocStart, tocPages);
   attachJourneyLinks(journeyRects, entries, extra);
+  drawChecklistPages(checklistRows, extra);
   drawFooters(tocStart);
 
   doc.save(P.fileName);
