@@ -455,7 +455,8 @@ export async function generateServiceManualPdf({ onProgress, profile = 'print' }
     y.v = MT;
     drawSection("Πρόοδος εκπαίδευσης");
     paragraph("Τσέκαρε κάθε κεφάλαιο όταν ολοκληρωθεί το μάθημα.", { size: S.chapterSubtitle, color: [122, 114, 142], gap: 6 });
-    const rowH = S.tocRow * 0.78;
+    // Όλα τα κεφάλαια σε μία σελίδα, όσο χωράνε
+    const rowH = Math.min(S.tocRow * 0.78, (BOTTOM - y.v - 2) / Math.max(1, entries.length));
     const box = S.tocRow * 0.36;
     const rows = [];
     entries.forEach((entry, i) => {
