@@ -70,7 +70,7 @@ export default function LoginDevice() {
         <p>Μετά τη σύνδεση με το κατάστημα, θα σου ζητηθεί να συνδεθείς με όνομα χρήστη και τον κωδικό που σου έχει φτιάξει ο διαχειριστής:</p>
         <div className="mt-3 flex justify-center mb-3">
           <img
-            src="https://media.base44.com/images/public/6a06d65e120e7e74497bab7a/ca56efb4c41a85778eaf17467314cf49_login-user-358-katastima.webp"
+            src="https://media.base44.com/images/public/6a06d65e120e7e74497bab7a/ce68a0f14b8022347e144e42cc625ec8_login-user-360-katastima.webp"
             alt="Οθόνη σύνδεσης χρήστη"
             className="w-full max-w-sm rounded-2xl shadow-md border border-border cursor-zoom-in hover:opacity-90 transition-opacity"
             onClick={e => zoomOverlay(e.target.src)}

@@ -64,7 +64,7 @@ export const CHAPTERS_A = [
         '• **Όνομα Χρήστη**: Το όνομα χρήστη σου',
         '• **Κωδικός Πρόσβασης**: Ο κωδικός σου',
       ] },
-      { type: 'image', src: 'https://media.base44.com/images/public/6a06d65e120e7e74497bab7a/ca56efb4c41a85778eaf17467314cf49_login-user-358-katastima.webp', caption: 'Οθόνη σύνδεσης χρήστη' },
+      { type: 'image', src: 'https://media.base44.com/images/public/6a06d65e120e7e74497bab7a/ce68a0f14b8022347e144e42cc625ec8_login-user-360-katastima.webp', caption: 'Οθόνη σύνδεσης χρήστη' },
       { type: 'note', variant: 'info', title: 'Σημείωση', lines: [
         'Μετά την πρώτη σύνδεση, η συσκευή συνδέεται με το κατάστημα. Η επόμενη φορά θα είναι πιο γρήγορη — βλέπε το κεφάλαιο **Σύνδεση Χρήστη**.',
       ] },
