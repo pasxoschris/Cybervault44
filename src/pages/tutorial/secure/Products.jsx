@@ -85,7 +85,7 @@ export default function Products() {
       </StepCard>
 
       <InfoBox icon="⚠️" title="Υπηρεσίες: Φορολογικό Είδος «Υπηρεσία»" variant="warning">
-        <p>Ό,τι τιμολογείται με <strong>Τιμολόγιο Παροχής Υπηρεσιών</strong> πρέπει να έχει <strong>Φορολογικό Είδος: Υπηρεσία</strong>. Αλλιώς η έκδοση του τιμολογίου στην εφαρμογή βγάζει σφάλμα. Αν όλη η κατηγορία είναι υπηρεσίες, όρισέ το μία φορά στην κατηγορία, στο <strong>Product Creation Rules → Φορολογικό Είδος</strong>, και περνά σε όλα τα προϊόντα της. Μετά κάνε <strong>Συγχρονισμό</strong>.</p>
+        <p>Ό,τι τιμολογείται με <strong>Τιμολόγιο Παροχής Υπηρεσιών</strong> πρέπει να έχει <strong>Φορολογικό Είδος: Υπηρεσία</strong>. Αλλιώς η έκδοση του τιμολογίου στην εφαρμογή βγάζει σφάλμα όπως: <em>«Could not load/found valid validation doc for classification with category category1_2 and type E3_561_001»</em> (category1_2 σημαίνει ότι το προϊόν είναι δηλωμένο ως Προϊόν). Αν όλη η κατηγορία είναι υπηρεσίες, όρισέ το μία φορά στην κατηγορία, στο <strong>Product Creation Rules → Φορολογικό Είδος</strong>, και περνά σε όλα τα προϊόντα της. Μετά κάνε <strong>Συγχρονισμό</strong>.</p>
       </InfoBox>
 
       <InfoBox icon="⚠️" title="Μην αφήνεις κενό το Κόστος Αγαθού" variant="warning">

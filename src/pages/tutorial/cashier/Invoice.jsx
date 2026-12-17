@@ -71,7 +71,7 @@ export default function Invoice() {
         <p className="mt-2">⚠️ Η προεπιλογή είναι <strong>Τιμολόγιο Πώλησης</strong>. Έλεγξε τον τύπο πριν πατήσεις «Έκδοση».</p>
       </StepCard>
       <InfoBox icon="⚠️" title="Τιμολόγιο Παροχής Υπηρεσιών: τα προϊόντα ως «Υπηρεσία»" variant="warning">
-        <p>Για Τιμολόγιο Παροχής Υπηρεσιών, κάθε προϊόν της παραγγελίας πρέπει να είναι δηλωμένο στο Secure με <strong>Φορολογικό Είδος: Υπηρεσία</strong>. Αλλιώς η έκδοση βγάζει <strong>σφάλμα</strong>. Απευθύνσου στον <strong>Διαχειριστή</strong> να το διορθώσει.</p>
+        <p>Για Τιμολόγιο Παροχής Υπηρεσιών, κάθε προϊόν της παραγγελίας πρέπει να είναι δηλωμένο στο Secure με <strong>Φορολογικό Είδος: Υπηρεσία</strong>. Αλλιώς η έκδοση βγάζει σφάλμα όπως: <em>«Could not load/found valid validation doc for classification with category category1_2 and type E3_561_001»</em>. Απευθύνσου στον <strong>Διαχειριστή</strong> να το διορθώσει.</p>
       </InfoBox>
 
       <InfoBox icon="🌍" title="Ξένα ΑΦΜ — Πρόθεμα Χώρας" variant="info">
