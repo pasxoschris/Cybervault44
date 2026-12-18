@@ -13,7 +13,7 @@ const CATEGORIES = [
   { id: 'order', label: 'Παραγγελία', icon: '📝' },
   { id: 'payment', label: 'Πληρωμή', icon: '💳' },
   { id: 'invoice', label: 'Τιμολόγιο', icon: '🧾' },
-  { id: 'transfer', label: 'Μεταφορά Παραγγελίας', icon: '↔️' },
+  { id: 'transfer', label: 'Μεταφορά από σερβιτόρο σε σερβιτόρο', icon: '↔️' },
   { id: 'cashier', label: 'Cashier Mode', icon: '🧑‍💻' },
   { id: 'delivery', label: 'Delivery', icon: '🛵' },
 ];

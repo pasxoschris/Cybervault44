@@ -24,7 +24,7 @@ export default function MergeOrders() {
           <li>Επιλέγεις την παραγγελία του <strong>A5</strong>.</li>
           <li>Επιβεβαιώνεις στο «1 παραγγελία θα συγχωνευτεί με την παραγγελία του τραπεζιού: A2».</li>
         </ol>
-        <p className="mt-2">Μένει μία παραγγελία στο A2 με όλα τα προϊόντα και των δύο παρέων, και συνεχίζεις εκεί τις νέες παραγγελίες και την πληρωμή. Αν τα δύο τραπέζια τα έχουν διαφορετικοί σερβιτόροι, κάνε πρώτα <Link to="/tutorial/transfer-order" className="underline font-semibold">Μεταφορά Παραγγελίας</Link>.</p>
+        <p className="mt-2">Μένει μία παραγγελία στο A2 με όλα τα προϊόντα και των δύο παρέων, και συνεχίζεις εκεί τις νέες παραγγελίες και την πληρωμή. Αν τα δύο τραπέζια τα έχουν διαφορετικοί σερβιτόροι, κάνε πρώτα <Link to="/tutorial/transfer-order" className="underline font-semibold">Μεταφορά από σερβιτόρο σε σερβιτόρο</Link>.</p>
       </InfoBox>
 
       <div className="flex justify-center">
@@ -61,7 +61,7 @@ export default function MergeOrders() {
 
       <InfoBox icon="⚠️" title="Σημαντικό!" variant="warning">
         <ul className="list-disc pl-5 mt-1 space-y-1.5">
-          <li>Οι δύο παραγγελίες πρέπει να ανήκουν στον <strong>ίδιο σερβιτόρο</strong> για να συγχωνευτούν (δες <Link to="/tutorial/transfer-order" className="underline font-semibold">Μεταφορά Παραγγελίας</Link>).</li>
+          <li>Οι δύο παραγγελίες πρέπει να ανήκουν στον <strong>ίδιο σερβιτόρο</strong> για να συγχωνευτούν (δες <Link to="/tutorial/transfer-order" className="underline font-semibold">Μεταφορά από σερβιτόρο σε σερβιτόρο</Link>).</li>
           <li>Όλα τα είδη μεταφέρονται — δεν μπορείς να επιλέξεις μεμονωμένα είδη.</li>
           <li>Η συγχώνευση <strong>δεν αναιρείται</strong>. Αν κάνεις λάθος, θα χρειαστεί <Link to="/tutorial/edit-order" className="underline font-semibold">επεξεργασία παραγγελίας</Link> για να το διορθώσεις.</li>
           <li>Δεν μπορείς να συγχωνεύσεις παραγγελία που έχει ήδη πληρωθεί.</li>

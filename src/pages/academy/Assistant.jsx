@@ -16,7 +16,7 @@ const CATEGORY_LABELS = {
   order: 'Παραγγελία',
   payment: 'Πληρωμή',
   invoice: 'Τιμολόγιο',
-  transfer: 'Μεταφορά Παραγγελίας',
+  transfer: 'Μεταφορά από σερβιτόρο σε σερβιτόρο',
   cashier: 'Cashier Mode',
   delivery: 'Delivery',
 };

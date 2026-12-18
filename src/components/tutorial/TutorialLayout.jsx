@@ -33,7 +33,7 @@ export const sections = [
   { title: "Ακύρωση Προϊόντος", path: "/tutorial/cancel-product", icon: XCircle },
   { title: "Ακύρωση Παραγγελίας", path: "/tutorial/cancel-order", icon: Ban },
   { title: "Ακύρωση Απόδειξης", path: "/tutorial/cancel-receipt", icon: ReceiptText },
-  { title: "Μεταφορά Παραγγελίας", path: "/tutorial/transfer-order", icon: ArrowLeftRight },
+  { title: "Μεταφορά από σερβιτόρο σε σερβιτόρο", path: "/tutorial/transfer-order", icon: ArrowLeftRight },
   { title: "Συγχώνευση Παραγγελιών", path: "/tutorial/merge-orders", icon: GitMerge },
   { title: "Παραγγελίες Βάρδιας", path: "/tutorial/shift", icon: Layers },
   { title: "Αναφορά Χ", path: "/tutorial/x-report", icon: FileBarChart },

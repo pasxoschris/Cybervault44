@@ -22,7 +22,7 @@ export default function AdminCodeRights() {
           <li><strong>Αναφορά Βάρδιας</strong>.</li>
           <li><strong>Εκπτώσεις</strong> (<S to="/tutorial/discount">Έκπτωση</S>).</li>
           <li><strong>Διαγραφή Παραγγελίας ή Προϊόντος</strong> (<S to="/tutorial/cancel-order">Ακύρωση Παραγγελίας</S>, <S to="/tutorial/cancel-product">Ακύρωση Προϊόντος</S>).</li>
-          <li><strong>Μεταφορά Παραγγελιών</strong> (<S to="/tutorial/transfer-order">Μεταφορά Παραγγελίας</S>).</li>
+          <li><strong>Μεταφορά Παραγγελιών</strong> (<S to="/tutorial/transfer-order">Μεταφορά από σερβιτόρο σε σερβιτόρο</S>).</li>
           <li><strong>Επιβεβλημένη Σύνδεση:</strong> αποσυνδέει τον χρήστη από μια συσκευή ακόμα κι αν είναι συνδεδεμένος (force log off).</li>
           <li><strong>Επανεκτύπωση Προϊόντων:</strong> ξαναστέλνει την παραγγελία σε κουζίνα/μπαρ.</li>
           <li><strong>Εκτύπωση Συνολικής Παραγγελίας:</strong> ο προσωρινός λογαριασμός (pre-bill) για να δει ο πελάτης το σύνολο πριν πληρώσει.</li>

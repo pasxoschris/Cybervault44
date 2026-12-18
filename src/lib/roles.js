@@ -35,7 +35,7 @@ export const ROLES = [
       { title: 'Ακύρωση Προϊόντος', href: '/tutorial/cancel-product' },
       { title: 'Ακύρωση Παραγγελίας', href: '/tutorial/cancel-order' },
       { title: 'Ακύρωση Απόδειξης', href: '/tutorial/cancel-receipt' },
-      { title: 'Μεταφορά Παραγγελίας', href: '/tutorial/transfer-order' },
+      { title: 'Μεταφορά από σερβιτόρο σε σερβιτόρο', href: '/tutorial/transfer-order' },
       { title: 'Συγχώνευση Παραγγελιών', href: '/tutorial/merge-orders' },
       { title: 'Παραγγελίες Βάρδιας', href: '/tutorial/shift' },
       { title: 'Αναφορά Χ', href: '/tutorial/x-report' },

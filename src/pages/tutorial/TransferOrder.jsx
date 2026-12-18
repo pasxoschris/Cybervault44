@@ -8,8 +8,8 @@ export default function TransferOrder() {
   }, []);
 
   return (
-    <TutorialLayout title="Μεταφορά Παραγγελίας" subtitle="Μεταφορά παραγγελίας από σερβιτόρο σε σερβιτόρο">
-      <SectionTitle>Μεταφορά Παραγγελίας (από σερβιτόρο σε σερβιτόρο)</SectionTitle>
+    <TutorialLayout title="Μεταφορά από σερβιτόρο σε σερβιτόρο" subtitle="Η παραγγελία περνά σε άλλον σερβιτόρο">
+      <SectionTitle>Μεταφορά από σερβιτόρο σε σερβιτόρο</SectionTitle>
 
       <InfoBox icon="⚙️" title="Προαπαιτούμενο" variant="purple">
         <p>Η μεταφορά εγκρίνεται με <strong>Κωδικό Διαχειριστή</strong>. Ο χρήστης που δίνει τον κωδικό πρέπει να έχει ανοιχτό τον διακόπτη <strong>«Μεταφορά Παραγγελιών»</strong> στο <strong>Secure (Διαχειριστικό)</strong>.</p>
