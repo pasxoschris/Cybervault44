@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import TutorialLayout from "@/components/tutorial/TutorialLayout";
-import { StepCard, SectionTitle } from "@/components/tutorial/StepCard";
+import { StepCard, InfoBox, SectionTitle } from "@/components/tutorial/StepCard";
 
 export default function PaymentCash() {
   useEffect(() => {
@@ -25,6 +25,9 @@ export default function PaymentCash() {
       <StepCard number="4" title="Επιβεβαίωση">
         <p>Επιβεβαίωσε την πληρωμή. Η απόδειξη θα εκτυπωθεί αυτόματα.</p>
       </StepCard>
+      <InfoBox icon="⚠️" title="Λογαριασμοί 500 € και άνω" variant="warning">
+        <p>Λογαριασμός <strong>500 € ή περισσότερο</strong> (μαζί με ΦΠΑ) <strong>δεν</strong> πληρώνεται με μετρητά, ούτε ένα μέρος του. Μόνο με κάρτα, IRIS ή ηλεκτρονικά. Αν ο πελάτης επιμένει, καλείς τον υπεύθυνο. Δες τα παραδείγματα στο μάθημα <Link to="/tutorial/payment" className="underline font-semibold">Πληρωμή</Link>.</p>
+      </InfoBox>
     </TutorialLayout>
   );
 }
