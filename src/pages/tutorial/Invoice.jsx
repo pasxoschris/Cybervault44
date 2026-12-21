@@ -81,6 +81,15 @@ export default function Invoice() {
         <p>Μόλις συμπληρώσεις όλα τα υποχρεωτικά πεδία (*), πάτα <strong>«Έκδοση»</strong> και επιβεβαίωσε.</p>
       </StepCard>
 
+      <InfoBox icon="⚠️" title="Πληρωμή με κάρτα και η παραγγελία πάγωσε" variant="warning">
+        <p>Αν στην έκδοση τιμολογίου πληρωθείς με κάρτα αλλά η παραγγελία παγώσει:</p>
+        <ol className="list-decimal pl-5 mt-2 space-y-1">
+          <li>Κράτα πατημένο το <strong>«Έκδοση»</strong> για <strong>10 δευτερόλεπτα</strong>.</li>
+          <li>Θα εμφανιστεί το μήνυμα <strong>«Αφαίρεση ελέγχου εκκρεμών συναλλαγών και ξεκλείδωμα παραγγελίας;»</strong>.</li>
+          <li>Πάτα <strong>«Ναι»</strong> για να ξεκλειδώσει η παραγγελία.</li>
+        </ol>
+      </InfoBox>
+
       <InfoBox icon="ℹ️" title="Δεν υποστηρίζεται το Split Payment" variant="info">
         <p>Στην έκδοση τιμολογίου <strong>δεν υποστηρίζεται</strong> το Split Payment.</p>
       </InfoBox>

@@ -74,6 +74,15 @@ export default function Invoice() {
         <p>Για Τιμολόγιο Παροχής Υπηρεσιών, κάθε προϊόν της παραγγελίας πρέπει να είναι δηλωμένο στο Secure με <strong>Φορολογικό Είδος: Υπηρεσία</strong>. Αλλιώς η έκδοση βγάζει σφάλμα όπως: <em>«Could not load/found valid validation doc for classification with category category1_2 and type E3_561_001»</em>. Απευθύνσου στον <strong>Διαχειριστή</strong> να το διορθώσει.</p>
       </InfoBox>
 
+      <InfoBox icon="⚠️" title="Πληρωμή με κάρτα και η παραγγελία πάγωσε" variant="warning">
+        <p>Αν στην έκδοση τιμολογίου πληρωθείς με κάρτα αλλά η παραγγελία παγώσει:</p>
+        <ol className="list-decimal pl-5 mt-2 space-y-1">
+          <li>Κράτα πατημένο το <strong>«Έκδοση»</strong> για <strong>10 δευτερόλεπτα</strong>.</li>
+          <li>Θα εμφανιστεί το μήνυμα <strong>«Αφαίρεση ελέγχου εκκρεμών συναλλαγών και ξεκλείδωμα παραγγελίας;»</strong>.</li>
+          <li>Πάτα <strong>«Ναι»</strong> για να ξεκλειδώσει η παραγγελία.</li>
+        </ol>
+      </InfoBox>
+
       <InfoBox icon="🌍" title="Ξένα ΑΦΜ — Πρόθεμα Χώρας" variant="info">
         <p>Για <strong>μη ελληνικά ΑΦΜ</strong> (ξένες εταιρείες), η αυτόματη αναζήτηση στην ΑΑΔΕ δεν λειτουργεί. Πρέπει να καταχωρήσεις το ΑΦΜ <strong>μαζί με το πρόθεμα της χώρας</strong>, χωρίς κενά:</p>
         <ul className="list-disc pl-5 mt-2 space-y-1">
