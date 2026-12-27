@@ -58,6 +58,10 @@ export default function PosDevices() {
         </ul>
       </StepCard>
 
+      <InfoBox icon="⚠️" title="Μήνυμα «Verinvo SDK not initialized»" variant="warning">
+        <p>Αν στην εφαρμογή εμφανίζεται <strong>«Verinvo SDK not initialized»</strong>, η θέση <strong>δεν έχει εγγραφεί ως ταμειακή</strong> και δεν εκδίδει παραστατικά. Άνοιξε τη θέση (Επεξεργασία POS) και στο <strong>Manage Registration</strong> πάτα <strong>«Εγγραφή»</strong>. Το κάνει ο Διαχειριστής ή η Spotlight. Μετά κάνε <S to="/tutorial/secure/a-sync">Συγχρονισμό</S>.</p>
+      </InfoBox>
+
       <InfoBox icon="ℹ️" title="Οι διακόπτες της θέσης" variant="info">
         <p>Επιλογή Τραπεζιών · Επιλογή Επισκεπτών · Επιλογή Tips · Αρίθμηση Παραγγελιών (με πρόθεμα) · Απόκρυψη Τιμών · Επιλογή ελάχιστης κατανάλωσης · Air Pay Beacon · Clock In Beacon · Ενεργοποίηση Wolt · Ενεργοποίηση eFood · Enable Delivery Manager · Ενεργοποίηση Spotit.</p>
       </InfoBox>

@@ -65,6 +65,10 @@ export default function Payments() {
       <InfoBox icon="💡" title="Συνοπτικά" variant="info">
         <p><strong>«Ταμείο» → Σύνολο → Επιλογή τρόπου πληρωμής</strong>. Επίλεξε τον τρόπο, ολοκλήρωσε τη συναλλαγή και η παραγγελία κλείνει και εκτυπώνεται η απόδειξη.</p>
       </InfoBox>
+      <InfoBox icon="⚠️" title="Μήνυμα «Verinvo SDK not initialized»" variant="warning">
+        <p>Σημαίνει ότι η θέση εργασίας (PDA) <strong>δεν έχει εγγραφεί ως ταμειακή</strong>, οπότε δεν μπορεί να εκδώσει παραστατικά. Απευθύνσου στον <strong>Διαχειριστή</strong>.</p>
+      </InfoBox>
+
     </CashierTutorialLayout>
   );
 }
