@@ -26,7 +26,9 @@ export default function PaymentCash() {
         <p>Επιβεβαίωσε την πληρωμή. Η απόδειξη θα εκτυπωθεί αυτόματα.</p>
       </StepCard>
       <InfoBox icon="⚠️" title="Λογαριασμοί 500 € και άνω" variant="warning">
-        <p>Λογαριασμός <strong>500 € ή περισσότερο</strong> (μαζί με ΦΠΑ) <strong>δεν</strong> πληρώνεται με μετρητά, ούτε ένα μέρος του. Μόνο με κάρτα, IRIS ή ηλεκτρονικά. Αν ο πελάτης επιμένει, καλείς τον υπεύθυνο. Δες τα παραδείγματα στο μάθημα <Link to="/tutorial/payment" className="underline font-semibold">Πληρωμή</Link>.</p>
+        <p>Λογαριασμός <strong>500 € ή περισσότερο</strong> (μαζί με ΦΠΑ) <strong>δεν</strong> πληρώνεται με μετρητά, ούτε ένα μέρος του. Μόνο με κάρτα, IRIS ή ηλεκτρονικά. Αν ο πελάτης επιμένει, καλείς τον υπεύθυνο.</p>
+        <p className="mt-2">Η εφαρμογή δέχεται πληρωμή με μετρητά <strong>μέχρι 499,99 €</strong>. Από 500 € και πάνω εμφανίζει «Δεν επιτρέπεται συναλλαγή αξίας 500€ και άνω με Μετρητά». Επίλεξε Κάρτα, IRIS ή Ηλεκτρονική Πληρωμή.</p>
+        <p className="mt-2">Δες τα παραδείγματα στο μάθημα <Link to="/tutorial/payment" className="underline font-semibold">Πληρωμή</Link>.</p>
       </InfoBox>
     </TutorialLayout>
   );
